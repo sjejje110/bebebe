@@ -42,7 +42,39 @@ def f2():
     Атрибуты вывода: "Группа", "Фамилия", "Имя".
 
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT 
+                        g.name AS Группа,
+                        s.surname AS Фамилия, 
+                        s.name AS Имя
+                    FROM student s
+                    JOIN "group" g  ON s.group_id = g.id
+                    WHERE s.group_id = '5'
+                    ORDER BY s.surname; ''')
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()
+    # raise NotImplementedError()
+                
+    
+    #raise NotImplementedError()
 
 
 def f3():
@@ -50,14 +82,74 @@ def f3():
     Атрибуты вывода: Название факультета, фамилия.
 
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT
+                        d.name AS Факультет,
+                        s.surname AS Фамилия
+                    FROM student s
+                    JOIN "group" g ON s.group_id = g.id
+                    JOIN department d ON g.department_id = d.id
+                    WHERE d.name = 'Реклама'
+                    AND s.gender = 'Женский';
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()
+    #raise NotImplementedError()
 
 def f4():
     """Определите количество молодых людей, обучающихся на юридическом факультете.
     Атрибуты вывода: 'Кол-во молодых людей'. Количество строк: 1.
 
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT COUNT(*) AS "Кол-во молодых людей"
+                    FROM student s
+                    JOIN "group" g ON s.group_id = g.id
+                    JOIN department d ON g.department_id = d.id
+                    WHERE d.name = 'Юриспруденция'
+                    AND s.gender = 'Мужской';
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    #pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()
+    #raise NotImplementedError()
 
 
 def f5():
@@ -66,7 +158,35 @@ def f5():
     Атрибуты вывода: 'Юр. фак-т. Средний возраст'. Количество строк: 1.
 
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT ROUND(AVG(s.age)) AS "Юр. фак-т. Средний возраст"
+                    FROM student s
+                    JOIN "group" g ON s.group_id = g.id
+                    JOIN department d ON g.department_id = d.id
+                    WHERE d.name = 'Юриспруденция';
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    #pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()
+    #raise NotImplementedError()
 
 def f6():
     """Выведите студентов количество, обучающихся на каждом факультете.
@@ -74,7 +194,37 @@ def f6():
     равно количеству факультетов.
 
         """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT 
+                        d.name AS "Факультет",
+                        COUNT(s.id) AS "Количество"
+                    FROM department d
+                    JOIN "group" g ON g.department_id = d.id
+                    JOIN student s ON s.group_id = g.id
+                    GROUP BY d.name;
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()    
+    #raise NotImplementedError()
 
 
 def f7():
@@ -83,7 +233,38 @@ def f7():
     Атрибуты вывода: 'Факультет', 'Средний возраст'.
 
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT 
+                        d.name AS "Факультет",
+                        ROUND(AVG(s.age)) AS "Средний возраст"
+                        FROM department d
+                        JOIN "group" g ON g.department_id = d.id
+                        JOIN student s ON s.group_id = g.id
+                        GROUP BY d.name;
+
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()   
+    #raise NotImplementedError()
 
 def f8():
     """Выведите список студентов, которые не обучаются на юридическом факультете.
@@ -91,7 +272,39 @@ def f8():
     первой буквы имени и точки (напр. Иванов И.).
     
     """
-    raise NotImplementedError()
+    print("\n")
+    con = sqlite3.connect("ursei.db")
+    curs = con.cursor()
+
+    curs.execute('''SELECT 
+                        d.name AS "Факультет",
+                        g.name AS "Группа",
+                        s.surname AS "Фамилия",
+                        s.name AS "Имя"
+                    FROM student s
+                    JOIN "group" g ON s.group_id = g.id
+                    JOIN department d ON g.department_id = d.id
+                    WHERE d.name <> 'Юриспруденция'
+    ''')
+
+    #получим имена столбцов из свойства description курсора
+    col_names = [cn[0] for cn in curs.description]
+    #получим данные
+    rows = curs.fetchall()
+
+    #Инициализируем таблицу c заголовками
+    pt = PrettyTable(col_names)
+    pt.align[col_names[0]] = "l" # Выравнивание столбца по левому краю
+    pt.align[col_names[1]] = "l"
+
+    #Добавим данные в таблицу
+    for row in rows:
+        pt.add_row(row)
+    
+    #Выводим таблицу
+    print(pt)
+    con.close()   
+    #raise NotImplementedError()
 
 def f9():
     """Выведите список студентов юридического факультета, у которых возраст
